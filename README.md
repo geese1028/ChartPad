@@ -6,7 +6,9 @@
 
 [下载 Chrome 扩展](https://github.com/geese1028/ChartPad/releases/latest/download/ChartPad-Chrome.zip) · [离线练习与手柄测试](https://github.com/geese1028/ChartPad/releases/latest/download/ChartPad-Offline.zip) · [完整中文指南](docs/guide.zh-CN.md) · [English](#english)
 
-![ChartPad 手柄与模拟 K 线示意图](docs/chartpad.svg)
+<p align="center">
+  <img src="docs/chartpad-office.png" width="480" alt="丈夫举着手柄向妻子解释贴着「办公用品」的 PS5：「这是用来做行情复盘的，根本不是游戏机，那个GTA是店家送的！」妻子手里的章悬在报销单上。">
+</p>
 
 ## 开始使用
 
@@ -18,6 +20,8 @@
 不想先装扩展？解压离线包，用 Chrome 打开 `ChartPad-Demo.html` 试模拟 K 线，或打开 `ChartPad-Test.html` 检查按键、摇杆轨迹、扳机压力和触摸坐标。两个页面都可离线使用。
 
 ## 一只手柄，两种用法
+
+![ChartPad 手柄与模拟 K 线示意图](docs/chartpad.svg)
 
 默认跟随 TradingView 的回放工具栏。点「自动」可以切到「只看图」。请提前在图表顶部收藏 15 分钟、1 小时、日线和周线。
 
