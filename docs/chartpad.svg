@@ -90,8 +90,8 @@
 </defs>
 <ellipse cx="230" cy="240" rx="160" ry="12" fill="#06090e" opacity=".42"/>
 <g font-family="ui-monospace,Menlo,monospace" font-weight="bold" font-size="16" text-anchor="middle">
-<g><title>L2 缩小</title><rect x="68" y="3" width="93" height="57" fill="transparent"/><rect x="73" y="5" width="77" height="44" rx="16" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="111" y="26" fill="#16263e">L2 −</text></g>
-<g><title>R2 放大</title><rect x="300" y="3" width="93" height="57" fill="transparent"/><rect x="310" y="5" width="77" height="44" rx="16" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="349" y="26" fill="#16263e">R2 +</text></g>
+<g><title>L2 to zoom out</title><rect x="68" y="3" width="93" height="57" fill="transparent"/><rect x="73" y="5" width="77" height="44" rx="16" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="111" y="26" fill="#16263e">L2 −</text></g>
+<g><title>R2 to zoom in</title><rect x="300" y="3" width="93" height="57" fill="transparent"/><rect x="310" y="5" width="77" height="44" rx="16" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="349" y="26" fill="#16263e">R2 +</text></g>
 </g>
 <path d="M81 37Q107 26 156 36L304 36Q352 26 379 37Q404 43 429 130Q445 178 439 223Q437 249 419 252Q396 254 371 219L348 183Q332 170 293 181H167Q128 170 112 183L89 219Q64 254 41 252Q23 249 21 223Q15 178 31 130Q55 43 81 37" fill="url(#shell)" stroke="#dfe5f2" stroke-width="1.3"/>
 <path d="M126 41Q159 30 230 32T334 41L315 103Q313 117 338 143L366 209Q327 182 299 188Q233 178 161 188Q129 185 94 209L122 143Q147 115 145 103Z" fill="url(#dark)" stroke="#687385" stroke-width="2"/>
@@ -100,12 +100,12 @@
 <g fill="#a8badd" font-family="ui-monospace,Menlo,monospace" font-weight="600" text-anchor="middle"><text x="230" y="74" style="letter-spacing:2px;font-size:13px">CHARTPAD</text><text x="230" y="92" style="font-size:11px" id="lens">1.00×</text></g>
 <g fill="#242c3a"><rect x="75" y="61" width="23" height="66" rx="7"/><rect x="53" y="82" width="67" height="24" rx="7"/></g>
 <path d="M86.5 68l-5 7h10Zm0 52l-5-7h10Z" fill="#919fb8"/>
-<g><title>向左一根</title><rect x="44" y="76" width="42" height="37" fill="transparent"/><rect x="51" y="82" width="31" height="24" rx="6" fill="#95b9ff"/><path d="M70 88l-8 6 8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
-<g><title>向右一根</title><rect x="87" y="76" width="42" height="37" fill="transparent"/><rect x="91" y="82" width="31" height="24" rx="6" fill="#95b9ff"/><path d="M102 88l8 6-8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
+<g><title>Pan left one bar</title><rect x="44" y="76" width="42" height="37" fill="transparent"/><rect x="51" y="82" width="31" height="24" rx="6" fill="#95b9ff"/><path d="M70 88l-8 6 8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
+<g><title>Pan right one bar</title><rect x="87" y="76" width="42" height="37" fill="transparent"/><rect x="91" y="82" width="31" height="24" rx="6" fill="#95b9ff"/><path d="M102 88l8 6-8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
 <g fill="#a8b2c3" stroke="#8390a7" stroke-width="1"><circle cx="374" cy="68" r="12.8"/><circle cx="374" cy="120" r="12.8"/><circle cx="348" cy="94" r="12.8"/><circle cx="400" cy="94" r="12.8"/></g>
 <g stroke="#46546c" fill="none" stroke-width="1.8"><path d="M374 61l-7 12h14Z M368 114l12 12m0-12-12 12M343 89h10v10h-10Z"/><circle cx="400" cy="94" r="6.4"/></g>
 <path d="M206 131h48m-43 6h38m-33 6h28" stroke="#77879c" stroke-linecap="round" stroke-width="2.3" stroke-dasharray=".1 6"/>
 <rect x="221" y="156" width="18" height="5" rx="2.5" fill="#7083a1"/>
 <use xlink:href="#cap" x="304" y="154"/>
-<g id="stick"><title>按住左右拖动，距离越远越快</title><rect x="94" y="117" width="124" height="76" fill="transparent"/><circle cx="156" cy="154" r="31" fill="#162032" stroke="#adc8ff" stroke-width="2.5" id="rim"/><g id="stickMove"><use xlink:href="#cap" x="156" y="154"/><path d="M144 154h24m-5-6 6 6-6 6m-14-12-6 6 6 6" fill="none" stroke="#b9d1ff" stroke-width="2.1" stroke-linecap="round"/></g></g>
+<g id="stick"><title>Tilt left or right to pan. Push farther to move faster.</title><rect x="94" y="117" width="124" height="76" fill="transparent"/><circle cx="156" cy="154" r="31" fill="#162032" stroke="#adc8ff" stroke-width="2.5" id="rim"/><g id="stickMove"><use xlink:href="#cap" x="156" y="154"/><path d="M144 154h24m-5-6 6 6-6 6m-14-12-6 6 6 6" fill="none" stroke="#b9d1ff" stroke-width="2.1" stroke-linecap="round"/></g></g>
 </g></svg>

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ChartPad · 图表手柄",
-  "description": "日常看图与回放。单图一键启用，触摸板轨迹可选连接，离开图表停止。",
-  "version": "2.1.1",
+  "name": "ChartPad",
+  "description": "Use a PS5 DualSense controller to pan, zoom, switch intervals and step through Bar Replay on TradingView charts.",
+  "version": "2.1.2",
   "content_scripts": [
     {
       "matches": [
@@ -25,6 +25,6 @@
     "service_worker": "launch.js"
   },
   "action": {
-    "default_title": "ChartPad · 连接 DualSense 触摸板"
+    "default_title": "ChartPad · Connect DualSense touchpad"
   }
 }

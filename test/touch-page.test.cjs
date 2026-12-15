@@ -127,8 +127,10 @@ test('page contains two local scripts and sends nothing without a trusted confir
 
 test('HID reports reach live ports without animation frames, capped movement and immediate all-up', async () => {
   const s=setup(), p=s.port();
+  assert.equal(s.ui('charts').textContent,'1 chart connected');
   await s.click();
   const q=s.port({...sender,origin:undefined,url:'https://tradingview.com/chart/'});
+  assert.equal(s.ui('charts').textContent,'2 charts connected');
   const broken=s.port();broken.postMessage=()=>{throw Error('closed');};
   for(let t=0;t<1000;t++)s.report(t,2);
   assert.ok(p.out.length>=58 && p.out.length<=60);
@@ -139,13 +141,14 @@ test('HID reports reach live ports without animation frames, capped movement and
   assert.equal(p.out.length,n+1);
   assert.deepEqual(p.out.at(-1),{points:[]});
   q.onDisconnect.fire();
+  assert.equal(s.ui('charts').textContent,'1 chart connected');
   s.report(1020);
   assert.equal(q.out.length,n+1);
   assert.equal(p.out.at(-1).points.length,1);
   s.paint(1020);
-  assert.equal(s.ui('count').textContent,'1 个触点');
+  assert.equal(s.ui('count').textContent,'1 touch');
   s.paint(3500);
-  assert.equal(s.ui('count').textContent,'0 个触点');
+  assert.equal(s.ui('count').textContent,'0 touches');
   s.report(3501,0);
   assert.deepEqual(p.out.at(-1),{points:[]});
 });
@@ -154,7 +157,7 @@ test('manual and physical disconnects release contacts, pagehide closes ports', 
   const s=setup(), p=s.port();
   await s.click();
   s.report(1,2); s.paint(2);
-  assert.equal(s.ui('count').textContent,'2 个触点');
+  assert.equal(s.ui('count').textContent,'2 touches');
   s.ui('disconnect').fire('click');
   s.report(24);
   assert.equal(p.out.length,2);

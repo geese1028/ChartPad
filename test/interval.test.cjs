@@ -6,24 +6,24 @@ const h=ChartPadInterval;
 const root=name=>({isConnected:true,getAttribute:()=>name});
 const chart=(label,r,parent={})=>({label,canvas:{closest:()=>r,getAttribute:()=>label},parent});
 test('Chinese and English units, including non-favorite starting intervals',()=>{
-  for(const [title,minutes] of [['1 日',1440],['15 分钟',15],['1 小时',60],['1 周',10080],['6 hours',360],['30 minutes',30],['1 day',1440],['1 week',10080]]){
-    const cn='DEMO:ALPHA，'+title+'的图表';
+  for(const [title,minutes] of [['1 \u65e5',1440],['15 \u5206\u949f',15],['1 \u5c0f\u65f6',60],['1 \u5468',10080],['6 hours',360],['30 minutes',30],['1 day',1440],['1 week',10080]]){
+    const cn='DEMO:ALPHA\uff0c'+title+'\u7684\u56fe\u8868';
     assert.deepEqual(h.parse(cn),{symbol:'DEMO:ALPHA',minutes});
     assert.deepEqual(h.parse('Chart for DEMO:ALPHA, '+title),h.parse(cn));
   }
 });
 test('new element in the same slot, matching symbol and target duration only',()=>{
-  const r=root('图表 #1'),a=chart('DEMO:ALPHA，1 日的图表',r),b=chart('DEMO:ALPHA，1 小时的图表',r);
+  const r=root('\u56fe\u8868 #1'),a=chart('DEMO:ALPHA\uff0c1 \u65e5\u7684\u56fe\u8868',r),b=chart('DEMO:ALPHA\uff0c1 \u5c0f\u65f6\u7684\u56fe\u8868',r);
   const old=h.capture(a);
   assert.equal(h.matches(old,b),true);
   assert.equal(h.wanted(a,'60',true),false);
   assert.equal(h.wanted(b,'60',true),true);
-  assert.equal(h.matches(old,chart('DEMO:ALPHA，1 小时的图表',root('图表 #2'))),false);
-  assert.equal(h.matches(old,chart('ALT:ALPHA，1 小时的图表',r)),false);
+  assert.equal(h.matches(old,chart('DEMO:ALPHA\uff0c1 \u5c0f\u65f6\u7684\u56fe\u8868',root('\u56fe\u8868 #2'))),false);
+  assert.equal(h.matches(old,chart('ALT:ALPHA\uff0c1 \u5c0f\u65f6\u7684\u56fe\u8868',r)),false);
   assert.equal(h.matches(old,chart('',r)),false);
   r.isConnected=false;
-  assert.equal(h.matches(old,chart(b.label,root('图表 #1'))),true);
-  assert.equal(h.matches(old,chart(b.label,root('图表 #2'))),false);
+  assert.equal(h.matches(old,chart(b.label,root('\u56fe\u8868 #1'))),true);
+  assert.equal(h.matches(old,chart(b.label,root('\u56fe\u8868 #2'))),false);
 });
 test('unlabelled canvas may not switch to a different pane',()=>{
   const a=chart('',null),b=chart('',null),c=chart('',null,a.parent);

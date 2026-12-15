@@ -18,7 +18,7 @@
     } catch { return false; }
   }
   function summary() {
-    el('charts').textContent = peers.size ? '已接入 ' + peers.size + ' 个图表' : '等待图表连接';
+    el('charts').textContent = peers.size ? peers.size + (peers.size === 1 ? ' chart connected' : ' charts connected') : 'Waiting for a chart';
   }
   chrome.runtime.onConnect.addListener(port => {
     if (port.name !== 'chartpad-touch-v1' || !chartSender(port.sender)) {
@@ -120,7 +120,7 @@
         ctx.arc(p.x, p.y, 17, 0, 2 * Math.PI);
         ctx.fill();
       }
-      const label = previous.length + ' 个触点';
+      const label = previous.length + (previous.length === 1 ? ' touch' : ' touches');
       if (el('count').textContent !== label) el('count').textContent = label;
       if (el('hint').hidden !== !!trail.length) el('hint').hidden = !!trail.length;
     }
@@ -135,8 +135,8 @@
     lastSample = -Infinity;
     trail.length = 0;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    el('count').textContent = '0 个触点';
-    el('hint').textContent = '连接后，在手柄触摸板上滑动手指';
+    el('count').textContent = '0 touches';
+    el('hint').textContent = 'Connect your controller, then swipe on the touchpad.';
     el('hint').hidden = false;
     display(message);
   }
@@ -145,24 +145,24 @@
     if (!event.isTrusted || active || pending || !touch.supported()) return;
     const key = ++generation;
     pending = true;
-    display('请在浏览器弹窗中选择手柄');
+    display('Choose your controller in the browser prompt.');
     let ok;
     try { ok = await touch.request(); }
-    catch { if (key === generation) stop('连接失败，请重新选择手柄'); return; }
+    catch { if (key === generation) stop('Connection failed. Select your controller again.'); return; }
     if (key !== generation) return;
     pending = false;
     if (!ok) return display(touch.status());
     active = true;
     display(touch.status());
-    el('hint').textContent = '请在手柄触摸板上滑动一根或两根手指';
+    el('hint').textContent = 'Swipe with one or two fingers on the touchpad.';
     frame = requestAnimationFrame(render);
   });
-  disconnect.addEventListener('click', () => stop('已断开'));
+  disconnect.addEventListener('click', () => stop('Disconnected'));
   window.addEventListener('pagehide', () => {
-    stop('已断开');
+    stop('Disconnected');
     for (const port of peers.keys()) port.disconnect();
     peers.clear();
     summary();
   });
-  display(touch.supported() ? '未连接' : touch.status());
+  display(touch.supported() ? 'Not connected' : touch.status());
 })();

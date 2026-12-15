@@ -3,14 +3,14 @@
   'use strict';
   const minutes = new Map();
   for(const [n,names] of [
-    [1/60,'second seconds 秒'],[1,'minute minutes 分钟 分鐘 分'],
-    [60,'hour hours 小时 小時'],[1440,'day days 日 天'],
-    [10080,'week weeks 周 週'],[43200,'month months 月']
+    [1/60,'second seconds \u79d2'],[1,'minute minutes \u5206\u949f \u5206\u9418 \u5206'],
+    [60,'hour hours \u5c0f\u65f6 \u5c0f\u6642'],[1440,'day days \u65e5 \u5929'],
+    [10080,'week weeks \u5468 \u9031'],[43200,'month months \u6708']
   ])for(const unit of names.split(' ')) minutes.set(unit,n);
 
   function parse(label){
     const text=String(label||'').normalize('NFKC').replace(/^Chart for\s+/i,'')
-      .replace(/\s*的[图圖]表$/,'').trim();
+      .replace(/\s*\u7684[\u56fe\u5716]\u8868$/,'').trim();
     const m=text.match(/^(.+),\s*(\d+)\s*([^\d\s,]+)$/);
     const scale=m&&minutes.get(m[3].toLowerCase());
     if(!scale)return {symbol:text,minutes:null};

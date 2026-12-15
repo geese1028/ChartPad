@@ -13,7 +13,7 @@ names = {"manifest.json", "touch.html", "touch-page.js", manifest["background"][
 for script in manifest["content_scripts"]:
     names.update(script["js"])
 files = {"ChartPad/" + name: source / name for name in names}
-files["ChartPad/README.md"] = root / "docs" / "guide.zh-CN.md"
+files["ChartPad/README.md"] = root / "docs" / "guide.md"
 labs = {name: dist / name for name in ("ChartPad-Demo.html", "ChartPad-Test.html")}
 
 

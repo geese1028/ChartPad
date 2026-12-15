@@ -45,11 +45,11 @@
       if(!device||e.device!==device)return;
       const points=parse(e.reportId,e.data);
       if(!points){
-        if(!full&&e.reportId===1)message='当前只有简短报告。可改用 USB 数据线再试。';
+        if(!full&&e.reportId===1)message='No touch data in these reports. Try a USB data cable.';
         return
       }
       full=true;
-      message=points.length?'已读到触点 · '+points.length+' 指':'已连接 · 等待手指滑动';
+      message=points.length?'Touch detected · '+points.length+(points.length===1?' finger':' fingers'):'Connected · Swipe on the touchpad';
       emit(points)
     }
     function close(){
@@ -61,25 +61,25 @@
       if(former?.opened)void former.close().catch(()=>{});
       emit([])
     }
-    function lost(e){if(e.device===device){close();message='手柄已断开'}}
+    function lost(e){if(e.device===device){close();message='Controller disconnected'}}
     async function request(){
       if(!supported()||seeking)return false;
       if(device?.opened)return true;
       const key=++generation;
-      seeking=true;message='等待选择 DualSense';
+      seeking=true;message='Select your DualSense controller.';
       try{
         const chosen=await hid.requestDevice({filters:ids.map(productId=>({vendorId:0x054c,productId,usagePage:1,usage:5}))});
         if(key!==generation)return false;
         const next=chosen.find(d=>d.vendorId===0x054c&&ids.includes(d.productId));
-        if(!next){message='未选择 DualSense';return false}
+        if(!next){message='No DualSense selected.';return false}
         if(!next.opened)await next.open();
         if(key!==generation){if(next.opened&&device!==next)await next.close();return false}
         device=next;
         next.addEventListener('inputreport',input);hid.addEventListener('disconnect',lost);
-        message='已连接 · 等待完整触摸报告';
+        message='Connected · Waiting for touch data';
         return true;
       }catch(e){
-        if(key===generation)message=e.name==='NotAllowedError'?'未获授权或已取消':'连接失败 · '+(e.name||'请尝试 USB 数据线');
+        if(key===generation)message=e.name==='NotAllowedError'?'Permission denied or canceled.':'Connection failed · '+(e.name||'Try a USB data cable.');
         return false
       }finally{if(key===generation)seeking=false}
     }
@@ -88,7 +88,7 @@
       if(fromPad.length){hasNative=true;return fromPad}
       return device?.opened && performance.now()-lastAt<180?last:[];
     }
-    const status=()=>message||(hasNative?'浏览器已提供触点坐标':supported()?'未读到触点。可选连接 DualSense 触摸板。':'当前浏览器未开放 WebHID');
+    const status=()=>message||(hasNative?'Touch data available from the browser.':supported()?'No touch data. You can connect the DualSense touchpad.':'WebHID is unavailable in this browser.');
     return {read,request,close,status,supported,connected:()=>!!device?.opened,subscribe(cb){listeners.add(cb);return ()=>listeners.delete(cb)}}
   }
   // Transform one contact into a cursor location, two into pan/pinch steps.

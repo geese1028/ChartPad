@@ -19,8 +19,8 @@ const allActions=Array.from(document.querySelectorAll('[data-cmd]'));
 function limits(){vis=clamp(Math.round(vis),18,460);center=clamp(Math.round(center),Math.floor(vis/2),size-Math.ceil(vis/2));need=true}
 function show(msg){lastAction=performance.now();if(msg!==lastMsg){$('action').textContent=msg;lastMsg=msg}}
 function apply(action){
- if(action==='left'||action==='right'){let p=center;center+=action==='right'?1:-1;limits();show(p===center?'已经到达数据边缘':(center<p?'向左':'向右')+' · '+date(center))}
- else if(action==='in'||action==='out'){let old=vis;vis=action==='in'?vis/1.145:vis*1.145;limits();show(old===vis?'已达缩放边界':(vis>old?'缩小':'放大')+' · '+vis+' 根可见')}
+ if(action==='left'||action==='right'){let p=center;center+=action==='right'?1:-1;limits();show(p===center?'End of chart':(center<p?'Pan left':'Pan right')+' · '+date(center))}
+ else if(action==='in'||action==='out'){let old=vis;vis=action==='in'?vis/1.145:vis*1.145;limits();show(old===vis?'Zoom limit reached':(vis>old?'Zoom out':'Zoom in')+' · '+vis+' bars visible')}
 }
 function fit(el){
  let r=el.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
@@ -54,8 +54,8 @@ function paint(){
  g.fillStyle='#bdd0ff';g.fillRect(fx-52,b+2,104,24);g.fillRect(r,fy-10,66,21);
  g.fillStyle='#111c35';g.font='bold 11px '+mono;g.fillText(date(center),fx,b+15);g.fillText(v.c.toFixed(2),r+32,fy+1);
  g.beginPath();g.arc(fx,fy,4,0,Math.PI*2);g.fillStyle='#d1defe';g.fill();
- $('count').textContent=vis+' 根';$('lens').textContent=(baseVisible/vis).toFixed(2)+'×';
- $('ohlc').textContent='开 '+v.o.toFixed(2)+'  高 '+v.h.toFixed(2)+'  低 '+v.l.toFixed(2)+'  收 '+v.c.toFixed(2);
+ $('count').textContent=vis+' bars';$('lens').textContent=(baseVisible/vis).toFixed(2)+'×';
+ $('ohlc').textContent='O '+v.o.toFixed(2)+'  H '+v.h.toFixed(2)+'  L '+v.l.toFixed(2)+'  C '+v.c.toFixed(2);
  $('first').textContent=date(start).slice(0,5);$('last').textContent=date(end-1).slice(0,5);
  const mini=fit(strip);if(mini){
   const {g:g2,w:sw,h:sh}=mini;g2.beginPath();g2.lineWidth=1;g2.strokeStyle='#67778f';
@@ -71,11 +71,11 @@ function hints(s,d,z){
  const symbols={left:d<0,right:d>0,out:z<0,in:z>0,panL:s<0,panR:s>0};
  for(const b of allActions)b.classList.toggle('on',!!symbols[b.dataset.cmd]);
 }
-function clearDemo(){demoAt=0;$('start').textContent='▶ 看演示';decode.reset()}
+function clearDemo(){demoAt=0;$('start').textContent='▶ Play demo';decode.reset()}
 function release(){
  keys.clear();pointerKeys.clear();dragging=null;manualX=0;clearDemo();armed=false;readyAt=null;hints(0,0,0);
 }
-function restore(){release();center=baseCenter;vis=baseVisible;limits();show('视图已还原')}
+function restore(){release();center=baseCenter;vis=baseVisible;limits();show('View reset')}
 const setStatus=(s,on=false)=>{const sig=s+on;if(sig===prevState)return;prevState=sig;$('padStatus').textContent=s;$('status').classList.toggle('live',on)};
 function game(now){
  let raw=null,err=false;
@@ -85,14 +85,14 @@ function game(now){
  if(ident!==curPad){curPad=ident;armed=false;readyAt=null;decode.reset()}
  let val=raw?ChartPadInput.read(raw):{x:0,d:0,z:0};
  const focus=document.hasFocus()&&!document.hidden&&!manual.open;
- if(!raw){setStatus(err||!navigator.getGamepads?'请用 Chrome 打开':'等待手柄 · 按手柄 × 键')}
+ if(!raw){setStatus(err||!navigator.getGamepads?'Open in Chrome':'Press × on your controller')}
  else {
    if(!focus){armed=false;readyAt=null}
    if(!armed&&focus){
      if(!val.x&&!val.d&&!val.z){if(readyAt===null)readyAt=now;armed=now-readyAt>=190}
      else readyAt=null;
    }
-   setStatus(armed?(/dualsense|054c|sony/i.test(raw.id)?'DualSense 已连接':'手柄已连接'):'请松开摇杆和扳机',armed);
+   setStatus(armed?(/dualsense|054c|sony/i.test(raw.id)?'DualSense connected':'Controller connected'):'Release sticks and triggers',armed);
  }
  return armed?raw:null;
 }
@@ -102,7 +102,7 @@ function fakeInput(now,pad){
  let x=manualX||(.72*(Number(held.has('panR'))-Number(held.has('panL'))));
  let d=Number(held.has('right'))-Number(held.has('left')),z=Number(held.has('in'))-Number(held.has('out'));
  if(demoAt){
-  let t=now-demoAt;if(t<1850)x=-.94;else if(t<3100)z=.85;else if(t<4600)x=.65;else if(t<5860)d=t%380<130?1:0;else if(t<7210)z=-.82;else{clearDemo();show('现在轮到你了')}
+  let t=now-demoAt;if(t<1850)x=-.94;else if(t<3100)z=.85;else if(t<4600)x=.65;else if(t<5860)d=t%380<130?1:0;else if(t<7210)z=-.82;else{clearDemo();show('Your turn!')}
  }
  if(!x&&!d&&!z)return pad;
  fake.axes[0]=x;
@@ -118,10 +118,10 @@ function loop(now){
  if(driving!==(p===fake)){driving=p===fake;decode.reset()}
  for(let op of decode.step(p,now))apply(op);
  let {x,d,z}=ChartPadInput.read(p);hints(x,d,z);
- if(now-lastAction>1700&&!x&&!d&&!z&&!demoAt){let s='拖动左摇杆，或点蓝色按键';if(s!==lastMsg){lastMsg=s;$('action').textContent=s}}
+ if(now-lastAction>1700&&!x&&!d&&!z&&!demoAt){let s='Drag the stick or tap a button';if(s!==lastMsg){lastMsg=s;$('action').textContent=s}}
  if(need)paint();requestAnimationFrame(loop)
 }
-$('start').onclick=()=>{if(demoAt){clearDemo();show('演示已停');return}restore();demoAt=performance.now();$('start').textContent='■ 停止演示'};
+$('start').onclick=()=>{if(demoAt){clearDemo();show('Demo stopped');return}restore();demoAt=performance.now();$('start').textContent='■ Stop demo'};
 $('reset').onclick=restore;$('help').onclick=()=>{release();manual.showModal()};$('closeHelp').onclick=()=>manual.close();
 for(const el of allActions){
  const cmd=el.dataset.cmd;
@@ -136,7 +136,7 @@ nub.onpointermove=e=>{if(nub.hasPointerCapture(e.pointerId))setStick(e)};nub.onl
 const km={arrowleft:'left',arrowright:'right',a:'panL',d:'panR','+':'in','=':'in','-':'out','_':'out'};
 window.addEventListener('keydown',e=>{
  if(manual.open||e.metaKey||e.altKey||e.ctrlKey)return;
- if(e.key==='Escape'){release();show('已停止');return}
+ if(e.key==='Escape'){release();show('Stopped');return}
  if(e.key==='0'){restore();return}
  const cmd=km[e.key.toLowerCase()];if(!cmd)return;
  e.preventDefault();if(e.repeat)return;clearDemo();keys.add(cmd);loopInput();
@@ -149,7 +149,7 @@ for(const el of [chart,strip]){
    if(!dragging||dragging.el!==el||dragging.id!==e.pointerId)return;
    let r=el.getBoundingClientRect();
    center=el===chart?dragging.from-(e.clientX-dragging.x)*vis/(r.width-76):(e.clientX-r.x)/r.width*size;
-   limits();show('定位 · '+date(center));
+   limits();show('Center · '+date(center));
  };
  el.onpointerdown=e=>{if(e.button!==0)return;clearDemo();el.setPointerCapture(e.pointerId);dragging={el,id:e.pointerId,x:e.clientX,from:center};motion(e)};
  el.onpointermove=motion;el.onlostpointercapture=()=>{dragging=null};
