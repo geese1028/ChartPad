@@ -1,6 +1,8 @@
 # ChartPad
 
-**用 PS5 手柄看 TradingView、逐根复盘。** 左摇杆扫过历史行情，扳机控制缩放速度。看到关键位置时，按 □ 留一张快照，再用 × 揭开下一根 K 线。
+**老老实实用鼠标看盘，很枯燥吧？**
+
+那就拿起 PS5 手柄，打开 TradingView。用左摇杆扫过历史行情，用扳机控制缩放速度。复盘看到关键位置时，按 □ 留一张快照，再用 × 揭开下一根 K 线。
 
 [下载 Chrome 扩展](https://github.com/geese1028/ChartPad/releases/latest/download/ChartPad-Chrome.zip) · [离线练习与手柄测试](https://github.com/geese1028/ChartPad/releases/latest/download/ChartPad-Offline.zip) · [完整中文指南](docs/guide.zh-CN.md) · [English](#english)
 
