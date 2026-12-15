@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title">
+<title id="title">ChartPad · DualSense controls and a simulated candlestick chart</title>
+<defs>
+<pattern id="grid" width="62" height="44" patternUnits="userSpaceOnUse"><path d="M62 0H0V44" fill="none" stroke="#253347" stroke-width="1.2"/></pattern>
+<linearGradient id="shade"><stop stop-color="#0c1421"/><stop offset=".38" stop-color="#0c1421" stop-opacity=".94"/><stop offset=".66" stop-color="#0c1421" stop-opacity=".14"/><stop offset="1" stop-color="#0c1421" stop-opacity=".45"/></linearGradient>
+</defs>
+<rect width="1200" height="340" rx="20" fill="#0e1624"/>
+<rect width="1200" height="340" rx="20" fill="url(#grid)"/>
+<path d="M196 252V280" stroke="#fa8986" stroke-width="2"/><rect x="191" y="261" width="10" height="8" fill="#fa8986"/>
+<path d="M211 263V290" stroke="#fa8986" stroke-width="2"/><rect x="206" y="269" width="10" height="10" fill="#fa8986"/>
+<path d="M226 263V302" stroke="#fa8986" stroke-width="2"/><rect x="221" y="279" width="10" height="15" fill="#fa8986"/>
+<path d="M241 289V298" stroke="#fa8986" stroke-width="2"/><rect x="236" y="294" width="10" height="3" fill="#fa8986"/>
+<path d="M256 283V299" stroke="#56e6bb" stroke-width="2"/><rect x="251" y="291" width="10" height="3" fill="#56e6bb"/>
+<path d="M271 265V300" stroke="#56e6bb" stroke-width="2"/><rect x="266" y="279" width="10" height="12" fill="#56e6bb"/>
+<path d="M286 250V285" stroke="#56e6bb" stroke-width="2"/><rect x="281" y="266" width="10" height="13" fill="#56e6bb"/>
+<path d="M301 257V283" stroke="#fa8986" stroke-width="2"/><rect x="296" y="266" width="10" height="7" fill="#fa8986"/>
+<path d="M316 238V281" stroke="#56e6bb" stroke-width="2"/><rect x="311" y="251" width="10" height="22" fill="#56e6bb"/>
+<path d="M331 232V259" stroke="#56e6bb" stroke-width="2"/><rect x="326" y="245" width="10" height="6" fill="#56e6bb"/>
+<path d="M346 235V256" stroke="#56e6bb" stroke-width="2"/><rect x="341" y="240" width="10" height="5" fill="#56e6bb"/>
+<path d="M361 229V251" stroke="#56e6bb" stroke-width="2"/><rect x="356" y="235" width="10" height="5" fill="#56e6bb"/>
+<path d="M376 221V248" stroke="#56e6bb" stroke-width="2"/><rect x="371" y="224" width="10" height="11" fill="#56e6bb"/>
+<path d="M391 198V231" stroke="#56e6bb" stroke-width="2"/><rect x="386" y="203" width="10" height="21" fill="#56e6bb"/>
+<path d="M406 196V246" stroke="#fa8986" stroke-width="2"/><rect x="401" y="203" width="10" height="31" fill="#fa8986"/>
+<path d="M421 213V243" stroke="#56e6bb" stroke-width="2"/><rect x="416" y="219" width="10" height="15" fill="#56e6bb"/>
+<path d="M436 209V243" stroke="#fa8986" stroke-width="2"/><rect x="431" y="219" width="10" height="14" fill="#fa8986"/>
+<path d="M451 218V246" stroke="#56e6bb" stroke-width="2"/><rect x="446" y="231" width="10" height="3" fill="#56e6bb"/>
+<path d="M466 218V237" stroke="#56e6bb" stroke-width="2"/><rect x="461" y="229" width="10" height="3" fill="#56e6bb"/>
+<path d="M481 220V253" stroke="#fa8986" stroke-width="2"/><rect x="476" y="229" width="10" height="17" fill="#fa8986"/>
+<path d="M496 206V254" stroke="#56e6bb" stroke-width="2"/><rect x="491" y="216" width="10" height="30" fill="#56e6bb"/>
+<path d="M511 203V239" stroke="#fa8986" stroke-width="2"/><rect x="506" y="216" width="10" height="18" fill="#fa8986"/>
+<path d="M526 198V239" stroke="#56e6bb" stroke-width="2"/><rect x="521" y="214" width="10" height="20" fill="#56e6bb"/>
+<path d="M541 177V223" stroke="#56e6bb" stroke-width="2"/><rect x="536" y="189" width="10" height="25" fill="#56e6bb"/>
+<path d="M556 184V205" stroke="#fa8986" stroke-width="2"/><rect x="551" y="189" width="10" height="11" fill="#fa8986"/>
+<path d="M571 173V205" stroke="#56e6bb" stroke-width="2"/><rect x="566" y="188" width="10" height="12" fill="#56e6bb"/>
+<path d="M586 146V195" stroke="#56e6bb" stroke-width="2"/><rect x="581" y="161" width="10" height="27" fill="#56e6bb"/>
+<path d="M601 152V179" stroke="#fa8986" stroke-width="2"/><rect x="596" y="161" width="10" height="8" fill="#fa8986"/>
+<path d="M616 137V177" stroke="#56e6bb" stroke-width="2"/><rect x="611" y="150" width="10" height="19" fill="#56e6bb"/>
+<path d="M631 130V156" stroke="#56e6bb" stroke-width="2"/><rect x="626" y="141" width="10" height="9" fill="#56e6bb"/>
+<path d="M646 134V179" stroke="#fa8986" stroke-width="2"/><rect x="641" y="141" width="10" height="27" fill="#fa8986"/>
+<path d="M661 145V182" stroke="#56e6bb" stroke-width="2"/><rect x="656" y="158" width="10" height="10" fill="#56e6bb"/>
+<path d="M676 153V193" stroke="#fa8986" stroke-width="2"/><rect x="671" y="158" width="10" height="29" fill="#fa8986"/>
+<path d="M691 173V196" stroke="#56e6bb" stroke-width="2"/><rect x="686" y="181" width="10" height="6" fill="#56e6bb"/>
+<path d="M706 178V199" stroke="#fa8986" stroke-width="2"/><rect x="701" y="181" width="10" height="6" fill="#fa8986"/>
+<path d="M721 179V210" stroke="#fa8986" stroke-width="2"/><rect x="716" y="187" width="10" height="14" fill="#fa8986"/>
+<path d="M736 179V212" stroke="#56e6bb" stroke-width="2"/><rect x="731" y="186" width="10" height="15" fill="#56e6bb"/>
+<path d="M751 181V198" stroke="#fa8986" stroke-width="2"/><rect x="746" y="186" width="10" height="3" fill="#fa8986"/>
+<path d="M766 178V212" stroke="#fa8986" stroke-width="2"/><rect x="761" y="188" width="10" height="10" fill="#fa8986"/>
+<path d="M781 174V210" stroke="#56e6bb" stroke-width="2"/><rect x="776" y="188" width="10" height="10" fill="#56e6bb"/>
+<path d="M796 173V200" stroke="#56e6bb" stroke-width="2"/><rect x="791" y="180" width="10" height="8" fill="#56e6bb"/>
+<path d="M811 143V185" stroke="#56e6bb" stroke-width="2"/><rect x="806" y="153" width="10" height="27" fill="#56e6bb"/>
+<path d="M826 121V164" stroke="#56e6bb" stroke-width="2"/><rect x="821" y="134" width="10" height="19" fill="#56e6bb"/>
+<path d="M841 129V161" stroke="#fa8986" stroke-width="2"/><rect x="836" y="134" width="10" height="17" fill="#fa8986"/>
+<path d="M856 128V163" stroke="#56e6bb" stroke-width="2"/><rect x="851" y="136" width="10" height="15" fill="#56e6bb"/>
+<path d="M871 117V142" stroke="#56e6bb" stroke-width="2"/><rect x="866" y="131" width="10" height="5" fill="#56e6bb"/>
+<path d="M886 127V150" stroke="#fa8986" stroke-width="2"/><rect x="881" y="131" width="10" height="9" fill="#fa8986"/>
+<path d="M901 124V157" stroke="#fa8986" stroke-width="2"/><rect x="896" y="140" width="10" height="13" fill="#fa8986"/>
+<path d="M916 142V157" stroke="#56e6bb" stroke-width="2"/><rect x="911" y="146" width="10" height="7" fill="#56e6bb"/>
+<path d="M931 141V153" stroke="#fa8986" stroke-width="2"/><rect x="926" y="146" width="10" height="3" fill="#fa8986"/>
+<path d="M946 132V170" stroke="#fa8986" stroke-width="2"/><rect x="941" y="148" width="10" height="11" fill="#fa8986"/>
+<path d="M961 127V169" stroke="#56e6bb" stroke-width="2"/><rect x="956" y="143" width="10" height="16" fill="#56e6bb"/>
+<path d="M976 133V168" stroke="#fa8986" stroke-width="2"/><rect x="971" y="143" width="10" height="16" fill="#fa8986"/>
+<path d="M991 134V170" stroke="#56e6bb" stroke-width="2"/><rect x="986" y="149" width="10" height="10" fill="#56e6bb"/>
+<path d="M1006 115V161" stroke="#56e6bb" stroke-width="2"/><rect x="1001" y="128" width="10" height="21" fill="#56e6bb"/>
+<path d="M1021 123V136" stroke="#fa8986" stroke-width="2"/><rect x="1016" y="128" width="10" height="3" fill="#fa8986"/>
+<path d="M1036 93V143" stroke="#56e6bb" stroke-width="2"/><rect x="1031" y="96" width="10" height="33" fill="#56e6bb"/>
+<path d="M1051 66V109" stroke="#56e6bb" stroke-width="2"/><rect x="1046" y="78" width="10" height="18" fill="#56e6bb"/>
+<path d="M1066 68V90" stroke="#fa8986" stroke-width="2"/><rect x="1061" y="78" width="10" height="8" fill="#fa8986"/>
+<path d="M1081 70V96" stroke="#56e6bb" stroke-width="2"/><rect x="1076" y="77" width="10" height="9" fill="#56e6bb"/>
+<path d="M1096 68V85" stroke="#56e6bb" stroke-width="2"/><rect x="1091" y="74" width="10" height="3" fill="#56e6bb"/>
+<path d="M1111 71V89" stroke="#fa8986" stroke-width="2"/><rect x="1106" y="74" width="10" height="3" fill="#fa8986"/>
+<path d="M1126 61V85" stroke="#fa8986" stroke-width="2"/><rect x="1121" y="76" width="10" height="4" fill="#fa8986"/>
+<path d="M1141 73V95" stroke="#fa8986" stroke-width="2"/><rect x="1136" y="80" width="10" height="9" fill="#fa8986"/>
+<path d="M1156 82V98" stroke="#56e6bb" stroke-width="2"/><rect x="1151" y="87" width="10" height="3" fill="#56e6bb"/>
+<path d="M1171 72V99" stroke="#fa8986" stroke-width="2"/><rect x="1166" y="87" width="10" height="5" fill="#fa8986"/>
+<path d="M1186 87V116" stroke="#fa8986" stroke-width="2"/><rect x="1181" y="92" width="10" height="19" fill="#fa8986"/>
+<rect width="1200" height="340" rx="20" fill="url(#shade)"/>
+<g fill="#c3d9ff" font-family="system-ui, sans-serif">
+<g transform="translate(60,58) scale(1.35)"><rect width="32" height="32" rx="9" fill="#b8cdff"/><g fill="none" stroke="#122443" stroke-width="2" stroke-linecap="round"><path d="M9 13v12m7-19v15m7-12v15"/><path stroke-width="4" d="M9 17v5m7-12v6m7-3v7"/></g></g>
+<text x="123" y="88" font-size="19" font-weight="600" letter-spacing="4">TRADINGVIEW  /  GAMEPAD</text>
+<text x="55" y="195" font-size="92" font-weight="750" fill="#f4f7fd" letter-spacing="-4">ChartPad</text>
+<text x="61" y="260" font-size="27" font-weight="500" fill="#aec4e7">Pan. Zoom. Replay one bar at a time.</text></g>
+<g transform="translate(678 39)">
+<defs>
+ <linearGradient id="shell" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fbfcff"/><stop offset=".5" stop-color="#d2daea"/><stop offset="1" stop-color="#8896af"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3c4656"/><stop offset="1" stop-color="#161b24"/></linearGradient>
+ <radialGradient id="nub" cx=".45" cy=".36" r=".75"><stop stop-color="#475368"/><stop offset=".75" stop-color="#212837"/><stop offset="1" stop-color="#11151f"/></radialGradient>
+ <linearGradient id="touch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#354151"/><stop offset="1" stop-color="#212936"/></linearGradient>
+ <pattern id="texture" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="#94a9cb" opacity=".26"/></pattern>
+ <g id="cap"><circle r="30" fill="#151a22" stroke="#485468" stroke-width="1.4"/><circle r="24" fill="url(#nub)" stroke="#10151d" stroke-width="2"/><circle r="19.8" fill="none" stroke="#647288" stroke-width=".9"/></g>
+</defs>
+<ellipse cx="230" cy="240" rx="160" ry="12" fill="#06090e" opacity=".42"/>
+<g font-family="ui-monospace,Menlo,monospace" font-weight="bold" font-size="16" text-anchor="middle">
+<g><title>L2 缩小</title><rect x="68" y="3" width="93" height="57" fill="transparent"/><rect x="73" y="5" width="77" height="44" rx="16" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="111" y="26" fill="#16263e">L2 −</text></g>
+<g><title>R2 放大</title><rect x="300" y="3" width="93" height="57" fill="transparent"/><rect x="310" y="5" width="77" height="44" rx="16" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="349" y="26" fill="#16263e">R2 +</text></g>
+</g>
+<path d="M81 37Q107 26 156 36L304 36Q352 26 379 37Q404 43 429 130Q445 178 439 223Q437 249 419 252Q396 254 371 219L348 183Q332 170 293 181H167Q128 170 112 183L89 219Q64 254 41 252Q23 249 21 223Q15 178 31 130Q55 43 81 37" fill="url(#shell)" stroke="#dfe5f2" stroke-width="1.3"/>
+<path d="M126 41Q159 30 230 32T334 41L315 103Q313 117 338 143L366 209Q327 182 299 188Q233 178 161 188Q129 185 94 209L122 143Q147 115 145 103Z" fill="url(#dark)" stroke="#687385" stroke-width="2"/>
+<path d="M136 44Q230 30 324 44L304 104Q302 112 293 112H167Q158 112 156 104Z" stroke="#95bbff" stroke-width="2.4" fill="url(#touch)"/>
+<path d="M140 46Q230 35 320 46L302 105H158Z" fill="url(#texture)"/>
+<g fill="#a8badd" font-family="ui-monospace,Menlo,monospace" font-weight="600" text-anchor="middle"><text x="230" y="74" style="letter-spacing:2px;font-size:13px">CHARTPAD</text><text x="230" y="92" style="font-size:11px" id="lens">1.00×</text></g>
+<g fill="#242c3a"><rect x="75" y="61" width="23" height="66" rx="7"/><rect x="53" y="82" width="67" height="24" rx="7"/></g>
+<path d="M86.5 68l-5 7h10Zm0 52l-5-7h10Z" fill="#919fb8"/>
+<g><title>向左一根</title><rect x="44" y="76" width="42" height="37" fill="transparent"/><rect x="51" y="82" width="31" height="24" rx="6" fill="#95b9ff"/><path d="M70 88l-8 6 8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
+<g><title>向右一根</title><rect x="87" y="76" width="42" height="37" fill="transparent"/><rect x="91" y="82" width="31" height="24" rx="6" fill="#95b9ff"/><path d="M102 88l8 6-8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
+<g fill="#a8b2c3" stroke="#8390a7" stroke-width="1"><circle cx="374" cy="68" r="12.8"/><circle cx="374" cy="120" r="12.8"/><circle cx="348" cy="94" r="12.8"/><circle cx="400" cy="94" r="12.8"/></g>
+<g stroke="#46546c" fill="none" stroke-width="1.8"><path d="M374 61l-7 12h14Z M368 114l12 12m0-12-12 12M343 89h10v10h-10Z"/><circle cx="400" cy="94" r="6.4"/></g>
+<path d="M206 131h48m-43 6h38m-33 6h28" stroke="#77879c" stroke-linecap="round" stroke-width="2.3" stroke-dasharray=".1 6"/>
+<rect x="221" y="156" width="18" height="5" rx="2.5" fill="#7083a1"/>
+<use xlink:href="#cap" x="304" y="154"/>
+<g id="stick"><title>按住左右拖动，距离越远越快</title><rect x="94" y="117" width="124" height="76" fill="transparent"/><circle cx="156" cy="154" r="31" fill="#162032" stroke="#adc8ff" stroke-width="2.5" id="rim"/><g id="stickMove"><use xlink:href="#cap" x="156" y="154"/><path d="M144 154h24m-5-6 6 6-6 6m-14-12-6 6 6 6" fill="none" stroke="#b9d1ff" stroke-width="2.1" stroke-linecap="round"/></g></g>
+</g></svg>

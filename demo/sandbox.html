@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ChartPad · 手柄看图练习台</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--base:#0c0f14;--surface:#13171e;--edge:#2a303c;--muted:#9aa6b8;--ink:#e9eef6;--green:#50d3b4;--sky:#a6c0ff;--rose:#ff8687;--mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;background:var(--base);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1210px,95%);margin:auto;padding:16px 0 21px}
+header,.h,.tool,.tools,.foot,.flex,.range,.brand,.demo{display:flex;align-items:center}header,.h,.foot,.range{justify-content:space-between}
+header{margin:0 0 16px;gap:10px}h1{font-size:21px;letter-spacing:-.6px;margin:0;font-weight:630} .brand{gap:10px}.sub{color:#abb7ca;font-size:14px;margin-left:4px;border-left:1px solid #353b49;padding-left:14px}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:1px solid transparent;border-radius:8px;touch-action:manipulation;transition:background .1s,border-color .1s}
+button:hover{background:#252c38}button:focus-visible,canvas:focus-visible{outline:2px solid var(--sky);outline-offset:2px}button:active,.press{background:#36495d!important}
+.tools{gap:10px}.btn,.demo{padding:7px 12px;font-size:13px;border-color:#303847}.demo{background:#b8ccff;color:#101c35;font-weight:600;gap:7px;justify-content:center;border-color:transparent;white-space:nowrap}
+.demo:hover{background:#d0deff} .dot{width:7px;height:7px;border-radius:50%;background:#778399}.live .dot{background:var(--green);box-shadow:0 0 8px #50d3b459}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.live{color:var(--green)}
+section{background:var(--surface);border:1px solid var(--edge);border-radius:16px;overflow:hidden}.h{padding:15px 20px;gap:8px;border-bottom:1px solid #232936}
+.label{font-size:16px;font-weight:600}.secondary{color:var(--muted);font-size:12px}.flex{gap:10px;flex-wrap:wrap}.pair{background:#202736;color:#b1c2e4;font:600 11px var(--mono);padding:5px 7px;letter-spacing:.6px;border-radius:5px}
+#ohlc{font:12px var(--mono);color:#bac5d3;word-spacing:2px}.tool{gap:4px;white-space:nowrap}.tool button{padding:5px 9px;font-size:13px}.tool .mini{background:#1c222e;min-width:31px;line-height:21px;font:18px var(--mono)}.tool .mini:hover{background:#2b3851}
+.metric{font:13px var(--mono);color:var(--sky);width:69px;text-align:center}
+#chart{height:clamp(250px,39vh,475px);width:100%;display:block;cursor:grab;touch-action:none;user-select:none}
+#chart:active{cursor:grabbing}.range{padding:8px 18px 10px;gap:14px}.range span{font:11px var(--mono);color:#9ba8b9;white-space:nowrap}
+#strip{height:30px;width:100%;min-width:20px;touch-action:none;cursor:pointer;border-radius:4px;background:#10141a}
+.deck{display:grid;grid-template-columns:1fr 1.38fr 1fr;align-items:center;gap:12px;margin-top:14px;padding:16px 24px 15px;min-height:232px}
+#padart{width:100%;display:block;max-height:236px;min-height:164px;touch-action:none;user-select:none}
+.mapping{min-width:0}.eyebrow{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.line{height:1px;background:#303746;flex:1}.tag{font-weight:650;color:var(--sky);font-size:15px}
+.action{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;background:#191f29;border:1px solid #2c3543;border-radius:10px;margin:7px 0}
+.key{color:#d8e1f4;font:600 13px var(--mono);background:#272f3e;border:1px solid #414c60;box-shadow:0 2px #10141a;border-radius:6px;min-width:34px;padding:6px 9px;line-height:17px}
+.keys{display:flex;gap:5px}.key.on,[data-on=true]{background:var(--sky);color:#111b30;border-color:#c1d4ff}
+.actname{font-weight:550;font-size:14px}.note{font:12px/1.5 -apple-system,'PingFang SC',sans-serif;color:var(--muted);margin:10px 0 0}.center{text-align:center;display:flex;align-items:center;flex-direction:column}
+#action{min-width:115px;font:12px/22px var(--mono);color:var(--sky);margin-top:0}
+.foot{gap:12px;margin:14px 3px 0;color:#9da8b9;font-size:12px;flex-wrap:wrap}.foot b{font-weight:500;color:#d2daeb}.foot kbd{font-family:var(--mono);color:#d8e3fb}
+.hit{cursor:pointer;transition:filter .15s;outline:none}.hit:hover,.hit.on{filter:brightness(1.26)}.hit.on .glow{fill:#74e5c7;stroke:#b7ffde}.hit.on .darktxt{fill:#101c30}
+dialog{color:var(--ink);background:#191f29;border:1px solid #3e4758;border-radius:17px;max-width:min(520px,94%);padding:24px 28px}dialog::backdrop{background:#040609b8;backdrop-filter:blur(4px)}dialog h2{font-size:19px;margin:0 0 12px}dialog p{color:#bfcadd;font-size:14px}dialog b{color:white}dialog .btn{width:100%;margin-top:7px}
+@media(max-width:960px){main{width:96%}.deck{gap:9px;padding:14px;grid-template-columns:1fr 1.13fr 1fr}.label{font-size:14px}#ohlc{display:none}.action{padding:8px}.actname{font-size:13px}.note{font-size:11px}.key{min-width:30px;padding:5px 7px}.sub{display:none}}
+@media(max-width:720px){.deck{grid-template-columns:1fr 1fr;gap:8px}.center{order:-1;grid-column:1/3}#padart{max-height:170px;width:100%}.h{padding:10px;flex-wrap:wrap}.secondary{display:none}header{flex-wrap:wrap;margin-bottom:10px}.status{font-size:12px}.tools{gap:6px}.eyebrow{margin:0}.action{flex-wrap:wrap;gap:7px}.note{display:none}#chart{height:260px}.range{padding:6px 10px;gap:8px}.foot{margin-top:10px}header .btn{font-size:12px;padding:6px}.brand svg{width:24px}h1{font-size:18px}.tool{justify-content:center}.demo{font-size:12px;padding:6px 8px}.deck{padding:10px;margin-top:10px}.metric{width:59px}.label{font-size:14px}main{padding-top:10px}}
+</style>
+</head><body>
+<main>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="9" fill="#b8cdff"/><g fill="none" stroke="#122443" stroke-width="2" stroke-linecap="round"><path d="M9 13v12m7-19v15m7-12v15"/><path stroke-width="4" d="M9 17v5m7-12v6m7-3v7"/></g></svg><h1>ChartPad</h1><span class="sub">手柄看图练习台</span></div>
+ <div class="tools"><span class="status" id="status" role="status"><i class="dot"></i><span id="padStatus">等待手柄</span></span><button class="btn" id="help">连接方法</button><button class="demo" id="start">▶ 看演示</button></div>
+</header>
+<section>
+<div class="h">
+<div class="flex"><span class="label">模拟行情 · 15 分钟</span><span class="pair">DEMO</span><span id="ohlc"></span></div>
+<div class="tool"><button data-cmd="out" class="mini" aria-label="缩小">−</button><span class="metric" id="count"></span><button class="mini" data-cmd="in" aria-label="放大">+</button><button id="reset">还原视图</button></div>
+</div>
+<canvas id="chart" tabindex="0" aria-label="模拟 K 线图，可拖动或用键盘控制"></canvas>
+<div class="range"><span id="first"></span><canvas id="strip" aria-label="拖动高亮区快速定位"></canvas><span id="last"></span></div>
+</section>
+<section class="deck">
+<div class="mapping">
+<div class="eyebrow"><span class="tag">平移</span><span class="line"></span><span>左手</span></div>
+<div class="action"><span class="actname">左摇杆 · 连续</span><div class="keys"><button class="key" data-cmd="panL" aria-label="持续向左平移">A</button><button class="key" data-cmd="panR" aria-label="持续向右平移">D</button></div></div>
+<div class="action"><span class="actname">方向键 · 一根</span><div class="keys"><button class="key" data-cmd="left" aria-label="前一根">←</button><button class="key" data-cmd="right" aria-label="后一根">→</button></div></div>
+<p class="note">轻推慢移，推到底快速扫过。松手即停。</p>
+</div>
+<div class="center">
+<svg id="padart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 265" role="img" aria-label="可交互手柄。拖左摇杆、点方向键、按左右扳机">
+<defs>
+ <linearGradient id="shell" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fbfcff"/><stop offset=".5" stop-color="#d2daea"/><stop offset="1" stop-color="#8896af"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3c4656"/><stop offset="1" stop-color="#161b24"/></linearGradient>
+ <radialGradient id="nub" cx=".45" cy=".36" r=".75"><stop stop-color="#475368"/><stop offset=".75" stop-color="#212837"/><stop offset="1" stop-color="#11151f"/></radialGradient>
+ <linearGradient id="touch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#354151"/><stop offset="1" stop-color="#212936"/></linearGradient>
+ <pattern id="texture" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="#94a9cb" opacity=".26"/></pattern>
+ <g id="cap"><circle r="30" fill="#151a22" stroke="#485468" stroke-width="1.4"/><circle r="24" fill="url(#nub)" stroke="#10151d" stroke-width="2"/><circle r="19.8" fill="none" stroke="#647288" stroke-width=".9"/></g>
+</defs>
+<ellipse cx="230" cy="240" rx="160" ry="12" fill="#06090e" opacity=".42"/>
+<g font-family="ui-monospace,Menlo,monospace" font-weight="bold" font-size="16" text-anchor="middle">
+<g class="hit" data-cmd="out"><title>L2 缩小</title><rect x="68" y="3" width="93" height="57" fill="transparent"/><rect x="73" y="5" width="77" height="44" rx="16" class="glow" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="111" y="26" class="darktxt" fill="#16263e">L2 −</text></g>
+<g class="hit" data-cmd="in"><title>R2 放大</title><rect x="300" y="3" width="93" height="57" fill="transparent"/><rect x="310" y="5" width="77" height="44" rx="16" class="glow" fill="#a9c1f8" stroke="#d0dfff" stroke-width="1.3"/><text x="349" y="26" class="darktxt" fill="#16263e">R2 +</text></g>
+</g>
+<path d="M81 37Q107 26 156 36L304 36Q352 26 379 37Q404 43 429 130Q445 178 439 223Q437 249 419 252Q396 254 371 219L348 183Q332 170 293 181H167Q128 170 112 183L89 219Q64 254 41 252Q23 249 21 223Q15 178 31 130Q55 43 81 37" fill="url(#shell)" stroke="#dfe5f2" stroke-width="1.3"/>
+<path d="M126 41Q159 30 230 32T334 41L315 103Q313 117 338 143L366 209Q327 182 299 188Q233 178 161 188Q129 185 94 209L122 143Q147 115 145 103Z" fill="url(#dark)" stroke="#687385" stroke-width="2"/>
+<path d="M136 44Q230 30 324 44L304 104Q302 112 293 112H167Q158 112 156 104Z" stroke="#95bbff" stroke-width="2.4" fill="url(#touch)"/>
+<path d="M140 46Q230 35 320 46L302 105H158Z" fill="url(#texture)"/>
+<g fill="#a8badd" font-family="ui-monospace,Menlo,monospace" font-weight="600" text-anchor="middle"><text x="230" y="74" style="letter-spacing:2px;font-size:13px">CHARTPAD</text><text x="230" y="92" style="font-size:11px" id="lens">1.00×</text></g>
+<g fill="#242c3a"><rect x="75" y="61" width="23" height="66" rx="7"/><rect x="53" y="82" width="67" height="24" rx="7"/></g>
+<path d="M86.5 68l-5 7h10Zm0 52l-5-7h10Z" fill="#919fb8"/>
+<g class="hit" data-cmd="left"><title>向左一根</title><rect x="44" y="76" width="42" height="37" fill="transparent"/><rect x="51" y="82" width="31" height="24" rx="6" class="glow" fill="#95b9ff"/><path d="M70 88l-8 6 8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
+<g class="hit" data-cmd="right"><title>向右一根</title><rect x="87" y="76" width="42" height="37" fill="transparent"/><rect x="91" y="82" width="31" height="24" rx="6" class="glow" fill="#95b9ff"/><path d="M102 88l8 6-8 6" fill="none" stroke-width="2.6" stroke="#19283f"/></g>
+<g fill="#a8b2c3" stroke="#8390a7" stroke-width="1"><circle cx="374" cy="68" r="12.8"/><circle cx="374" cy="120" r="12.8"/><circle cx="348" cy="94" r="12.8"/><circle cx="400" cy="94" r="12.8"/></g>
+<g stroke="#46546c" fill="none" stroke-width="1.8"><path d="M374 61l-7 12h14Z M368 114l12 12m0-12-12 12M343 89h10v10h-10Z"/><circle cx="400" cy="94" r="6.4"/></g>
+<path d="M206 131h48m-43 6h38m-33 6h28" stroke="#77879c" stroke-linecap="round" stroke-width="2.3" stroke-dasharray=".1 6"/>
+<rect x="221" y="156" width="18" height="5" rx="2.5" fill="#7083a1"/>
+<use href="#cap" x="304" y="154"/>
+<g class="hit" id="stick"><title>按住左右拖动，距离越远越快</title><rect x="94" y="117" width="124" height="76" fill="transparent"/><circle cx="156" cy="154" r="31" fill="#162032" stroke="#adc8ff" stroke-width="2.5" id="rim"/><g id="stickMove"><use href="#cap" x="156" y="154"/><path d="M144 154h24m-5-6 6 6-6 6m-14-12-6 6 6 6" fill="none" stroke="#b9d1ff" stroke-width="2.1" stroke-linecap="round"/></g></g>
+</svg>
+<div id="action">拖动左摇杆，或点蓝色按键</div>
+</div>
+<div class="mapping">
+<div class="eyebrow"><span class="tag">缩放</span><span class="line"></span><span>双扳机</span></div>
+<div class="action"><span class="actname">L2 · 缩小</span><button class="key" data-cmd="out" aria-label="L2 缩小">−</button></div>
+<div class="action"><span class="actname">R2 · 放大</span><button class="key" data-cmd="in" aria-label="R2 放大">+</button></div>
+<p class="note">轻点一级，按住连续缩放。越用力越快。</p>
+</div>
+</section>
+<div class="foot"><span><b>不用手柄也能试</b>　<kbd>A / D</kbd> 平移　<kbd>← / →</kbd> 微调　<kbd>− / +</kbd> 缩放　<kbd>0</kbd> 还原</span><span>本地模拟数据 · 未连接交易账户</span></div>
+<dialog id="manual"><h2>把手柄接到 Mac</h2><p><b>接线</b>　用能传数据的 USB-C 线连接，再按一下手柄上的按键。</p><p><b>蓝牙</b>　拔掉线，关掉手柄。同时按住触控板左侧的创建键和 PS 键，等灯条闪烁，在 Mac 的蓝牙设置中连接 DualSense。</p><p><b>试手感</b>　让此页面保持在前台，松开摇杆和扳机，轻按一下手柄的 × 键。连接后试试慢推、快推和轻点扳机。未识别时，请用桌面 Chrome 直接打开本文件。</p><p>练习台只控制这里的模拟图表。另附的 Chrome 扩展可用同样的手势尝试控制 TradingView。练习台不需要登录。</p><button class="btn" id="closeHelp">知道了</button></dialog>
+</main>
+<script>
+/*__DECODER__*/
+</script><script>
+/*__MAIN__*/
+</script>
+</body></html>

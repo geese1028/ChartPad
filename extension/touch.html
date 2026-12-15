@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>触摸板连接 · ChartPad</title>
+  <style>
+    :root{color-scheme:dark;font:15px/1.65 system-ui,-apple-system,sans-serif;color:#f1f6ff;background:#0d121c}
+    *{box-sizing:border-box}body{margin:0}main{width:min(680px,91%);margin:clamp(22px,7vh,88px) auto 32px}
+    header,section,figcaption,.buttons{display:flex;align-items:center;gap:10px}
+    header{font-size:16px;font-weight:650;letter-spacing:.2px}
+    header svg{color:#7ae4d2}header span{margin-left:auto;font-size:13px;font-weight:450;color:#9eafc6}
+    section{justify-content:space-between;flex-wrap:wrap;margin:30px 0 18px}
+    h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.02em;line-height:1.25;margin:0 0 8px}
+    p{margin:0;color:#bdcbdd}#status{font-size:14px;color:#9db2ca}#status[data-live="true"]{color:#86e8d3}
+    button{border:1px solid #41516a;background:#1b2637;color:#e1eaf6;font:inherit;font-weight:600;border-radius:9px;padding:9px 16px;cursor:pointer}
+    #connect{background:#8cead8;color:#0a302d;border-color:transparent}
+    button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{filter:brightness(1.1)}
+    button:focus-visible{outline:3px solid #f8bb70;outline-offset:4px}
+    figure{margin:0}.pad{position:relative;overflow:hidden;background:#131d2b radial-gradient(#344354 1px,transparent 1px) center/22px 22px;border:1px solid #344359;border-radius:18px}
+    canvas{display:block;width:100%;height:auto}#hint{position:absolute;inset:0;align-content:center;text-align:center;color:#b1c2d7;padding:12px}
+    figcaption{justify-content:space-between;color:#a7b8cd;font-size:13px;margin:9px 2px 24px}
+    #count{color:#d7e1ef;font-variant-numeric:tabular-nums}
+    footer{border-top:1px solid #29364a;padding-top:16px}footer p{margin:0 0 8px;font-size:14px}
+    strong{color:#e4efff;font-weight:600}
+    @media(max-width:540px){section{gap:14px;margin-top:22px}.buttons{width:100%}button{flex:1}#hint{font-size:13px}}
+  </style>
+  <script src="touch.js" defer></script>
+  <script src="touch-page.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <rect x="1.5" y="4" width="25" height="20" rx="6"/>
+        <path d="M6 14h6m-3-3v6"/><circle cx="18" cy="16" r="1.3"/><circle cx="21" cy="12" r="1.3"/>
+      </svg>
+      ChartPad <span id="charts">等待图表连接</span>
+    </header>
+    <section>
+      <div><h1>手柄触摸板</h1><p id="status" role="status">未连接</p></div>
+      <div class="buttons">
+        <button id="connect" type="button" disabled>连接触摸板</button>
+        <button id="disconnect" type="button" disabled>断开</button>
+      </div>
+    </section>
+    <figure>
+      <div class="pad">
+        <canvas id="pad" width="1280" height="640" aria-label="触摸板最近两秒的双指轨迹"></canvas>
+        <div id="hint">连接后，在手柄触摸板上滑动手指</div>
+      </div>
+      <figcaption><span id="count">0 个触点</span><span>双指轨迹 · 最近 2 秒</span></figcaption>
+    </figure>
+    <footer>
+      <p>点击连接，在 Chrome 弹窗中选择手柄。<strong>设备访问权限授予 ChartPad 扩展</strong>，TradingView 网页不会获得这项权限。</p>
+      <p>看到轨迹后，<strong>保留这个标签页</strong>，回到 TradingView 开启手柄。扩展只向已连接的图表脚本发送触点编号和坐标。断开或关闭此页即可停止。</p>
+      <p>蓝牙基础报告有时缺少触点数据。若能连接却看不到轨迹，可以换用支持数据传输的 USB 线再试。</p>
+    </footer>
+  </main>
+</body>
+</html>

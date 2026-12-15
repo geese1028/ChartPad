@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ChartPad 2.1.1 · 手柄测试台</title>
+<style>
+:root{color-scheme:dark;--ink:#edf2fc;--muted:#a5b1c5;--edge:#2b3341;--sky:#aec8ff;--mint:#63dfc0;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{color:var(--ink);margin:0;background:#0d1016;font:14px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1196px;margin:auto;padding:20px 24px}
+header,.row,.brand,.status,.meter,.readings,.buttons button,.actions{display:flex;align-items:center;gap:10px}
+header,.row,.meter{justify-content:space-between}header{margin-bottom:18px}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.6px}h2{font-size:16px;font-weight:600}
+.brand span{border-left:1px solid #414b5b;padding-left:14px;color:#c2cbdd}
+.status,small,footer,.help{font-size:12px;color:var(--muted)}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.ok{color:var(--mint)}.warn{color:#f7c77b}
+button{font:inherit;font-size:13px;cursor:pointer;border-radius:9px;padding:7px 12px;background:#1e2633;color:inherit;border:1px solid #354052;touch-action:manipulation}
+button:hover:enabled{background:#2b364b;border-color:#587099}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:14px}
+section{min-width:0;background:#141923;border-radius:16px;border:1px solid var(--edge);padding:17px 20px}
+.stage{display:flex;flex-direction:column;background:radial-gradient(ellipse at 48% 41%,#1f2c42,transparent 65%),#141923}
+.stage .row{min-height:25px}#device{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:600}.badge{font:11px var(--mono);letter-spacing:.7px;color:var(--sky);padding:5px 8px;border:1px solid #3c4c69;border-radius:6px;background:#202b3e;white-space:nowrap}
+#pad{width:100%;height:clamp(266px,35vh,349px);display:block;margin:auto;touch-action:none;user-select:none}
+#pad text{font-family:var(--mono);text-anchor:middle;font-weight:700;pointer-events:none}
+[data-hit]{cursor:pointer} [data-hit]:hover .cap{stroke:#6ba3ff;stroke-width:2}
+[data-hit].lit .cap{fill:var(--mint);stroke:#befced;stroke-width:1.5}
+[data-hit].lit text,[data-hit].lit .sign{fill:#132539}
+.axis{cursor:grab}.axis:active{cursor:grabbing}.axis.lit .rim{stroke:var(--mint)}.axis.lit text{fill:#72efcd}
+#cue{text-align:center;color:var(--sky);min-height:24px;font-size:14px;margin:4px 0}.stage .help{text-align:center}
+.monitor{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.readings{margin-top:10px;gap:12px}.vector{flex:1;display:flex;align-items:center;gap:9px}.vector svg{width:clamp(48px,5vw,72px);flex-shrink:0}
+.vector div{color:var(--muted);font-size:12px}.vector output{display:block;color:var(--ink);font:12px/1.65 var(--mono);white-space:pre}
+.group{border-top:1px solid var(--edge);padding-top:13px}
+.meter{margin-top:8px;font-size:13px}.meter b{font:600 13px var(--mono)}
+.meter output{font:13px var(--mono);width:104px;color:var(--sky);text-align:right}
+.track{height:8px;background:#303847;border-radius:4px;overflow:hidden;flex:1;position:relative}.track i{position:absolute;inset:0;background:var(--sky);transform-origin:left;transform:scaleX(0);border-radius:4px}
+#bar7{background:var(--mint)}.meter #v7{color:var(--mint)}
+.press{width:100%;border:0;padding:0;background:transparent;display:block;position:relative;touch-action:none;cursor:ew-resize;height:22px;flex:1}
+.press .track{display:block}.press:hover:enabled{background:transparent}.press:hover .track{outline:1px solid #7786a5}
+#buzz{color:#132544;font-weight:600;background:var(--sky);white-space:nowrap}#buzz:hover:enabled{background:#c8dcff}.monitor p{margin-top:5px}
+.deck{margin-top:14px}.buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 12px;margin:13px 0}
+.buttons button{background:#1a202b;border-color:#2d3748;padding:6px 9px;text-align:left;gap:8px;font-size:13px;touch-action:none;user-select:none;line-height:1.3}
+.buttons strong{font:600 13px var(--mono);color:var(--sky);min-width:36px;text-align:center;padding:4px;background:#283448;border-radius:5px}
+.buttons i{margin-left:auto;font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.buttons button.lit{background:#173731;border-color:#4accad}.buttons .lit strong{background:var(--mint);color:#132a25}.buttons .lit i{color:var(--mint)}
+.buttons button.seen:not(.lit) i{color:var(--mint)}
+kbd{font:12px var(--mono);color:#d7e4ff}.hint{font-size:12px;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:11px}
+#meta{font:12px var(--mono)}
+dialog{max-width:min(410px,91vw);background:#1a212e;color:var(--ink);padding:24px;border:1px solid #39475d;border-radius:16px}dialog p{margin:15px 0;color:#c5d0e2}dialog::backdrop{background:#05080fbb}
+@media(max-width:960px){main{padding:14px}.buttons{grid-template-columns:repeat(3,minmax(0,1fr))}section{padding:14px}.top{gap:10px}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.vector{justify-content:center}.vector svg{width:58px}#pad{height:auto;max-height:290px}.brand span{display:none}header{flex-wrap:wrap}.deck .row{flex-wrap:wrap}.buttons button{font-size:12px;gap:5px}.buttons strong{min-width:29px}.status{font-size:11px}.stage .help{font-size:11px}}
+@media(max-width:440px){main{padding:10px}section{padding:11px}header{margin-bottom:10px;gap:6px}h1{font-size:16px}.brand{gap:5px}.brand svg{width:24px}.actions{gap:6px}#help{padding:5px 6px;font-size:11px}.buttons button{padding:6px 5px}.vector{gap:5px}.readings{gap:6px}.buttons i{font-size:10px}}
+.vector svg{width:clamp(66px,7.5vw,96px)}.trace{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:2;vector-effect:non-scaling-stroke}
+.plot{display:block;width:100%;height:57px;margin:7px 0 3px;border-radius:7px;background:repeating-linear-gradient(90deg,#273040 0 1px,transparent 1px 25%),#0e131b}
+.cyan{color:var(--mint)}.blue{color:var(--sky)}#report{overflow-wrap:anywhere;font:11px/1.5 var(--mono);color:#adbad0}
+.touchbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);align-items:center;gap:24px;margin-top:14px}
+.touchbox .row,.touchbox .actions{flex-wrap:wrap}.touchbox .actions{gap:8px;margin-top:10px}.touchbox p{margin-top:7px;font-size:13px}
+#surface{position:relative;border:1px solid #354663;border-radius:14px;background-color:#101722;background-image:radial-gradient(#35435b 0.85px,transparent 1px);background-size:12px 12px;touch-action:none;user-select:none;min-width:0;aspect-ratio:2.85;overflow:hidden}
+#surface svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#surface i{position:absolute;width:12px;height:12px;transform:translate(-50%,-50%);background:currentColor;box-shadow:0 0 0 5px #ffffff19,0 0 14px currentColor;border-radius:50%;pointer-events:none}
+#surface span{position:absolute;inset:0;place-content:center;display:grid;color:#a7b6ce;pointer-events:none;text-align:center;text-shadow:0 2px 5px #101722}
+.positions{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;font:12px var(--mono);margin-top:6px}
+#touchSource{overflow-wrap:anywhere;color:#bdcce7}.touchbox button{white-space:nowrap}#touchClick{font-size:12px}
+@media(max-width:760px){.touchbox{grid-template-columns:1fr;gap:12px}.vector svg{width:clamp(60px,19vw,90px)}.positions{font-size:11px}.touchbox .actions{gap:5px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="9" fill="#b8cdff"/><g fill="none" stroke="#122443" stroke-width="2" stroke-linecap="round"><path d="M9 13v12m7-19v15m7-12v15"/><path stroke-width="4" d="M9 17v5m7-12v6m7-3v7"/></g></svg><h1>ChartPad</h1><span>手柄测试台</span></div>
+<div class="actions"><span id="status" class="status" role="status">等待手柄</span><button id="help">连接方法</button></div></header>
+<div class="top">
+<section class="stage">
+<div class="row"><h2 id="device">DualSense 手柄测试台</h2><span class="badge" id="mode">模拟输入</span></div>
+<svg id="pad" xmlns="http://www.w3.org/2000/svg" viewBox="0 -26 460 285" aria-label="手柄正面示意。点按按钮、拖动摇杆可模拟操作。">
+<defs>
+ <linearGradient id="shell" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fbfcff"/><stop offset=".5" stop-color="#d2daea"/><stop offset="1" stop-color="#8896af"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3c4656"/><stop offset="1" stop-color="#161b24"/></linearGradient>
+ <radialGradient id="nub" cx=".45" cy=".36" r=".75"><stop stop-color="#475368"/><stop offset=".75" stop-color="#212837"/><stop offset="1" stop-color="#11151f"/></radialGradient>
+ <linearGradient id="touch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#354151"/><stop offset="1" stop-color="#212936"/></linearGradient>
+ <pattern id="texture" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="#94a9cb" opacity=".26"/></pattern>
+ <g id="cap"><circle r="30" fill="#151a22" stroke="#485468" stroke-width="1.4"/><circle r="24" fill="url(#nub)" stroke="#10151d" stroke-width="2"/><circle r="19.8" fill="none" stroke="#647288" stroke-width=".9"/></g>
+</defs>
+<ellipse cx="230" cy="240" rx="160" ry="12" fill="#06090e" opacity=".42"/>
+<g id="shoulders"></g>
+<path d="M81 37Q107 26 156 36L304 36Q352 26 379 37Q404 43 429 130Q445 178 439 223Q437 249 419 252Q396 254 371 219L348 183Q332 170 293 181H167Q128 170 112 183L89 219Q64 254 41 252Q23 249 21 223Q15 178 31 130Q55 43 81 37" fill="url(#shell)" stroke="#dfe5f2" stroke-width="1.3"/>
+<path d="M126 41Q159 30 230 32T334 41L315 103Q313 117 338 143L366 209Q327 182 299 188Q233 178 161 188Q129 185 94 209L122 143Q147 115 145 103Z" fill="url(#dark)" stroke="#687385" stroke-width="2"/>
+<g data-hit="17">
+<path class="cap" d="M136 44Q230 30 324 44L304 104Q302 112 293 112H167Q158 112 156 104Z" stroke="#95bbff" stroke-width="2.4" fill="url(#touch)"/>
+<path d="M140 46Q230 35 320 46L302 105H158Z" fill="url(#texture)"/>
+<text x="230" y="74" fill="#abc3ef" style="letter-spacing:2px;font-size:13px">CHARTPAD</text>
+<text x="230" y="93" fill="#a3b3cd" font-size="10">TOUCH</text>
+</g>
+<path d="M212 121h36m-30 6h24" stroke="#77879c" stroke-linecap="round" stroke-width="2.3" stroke-dasharray=".1 6"/>
+<g id="face"></g>
+</svg>
+<div id="cue">按一下实体手柄上的 × 键，或拖动图中摇杆</div>
+<div class="help" id="simulation">键鼠模拟　<kbd>WASD</kbd> 左杆　<kbd>IJKL</kbd> 右杆　<kbd>方向键</kbd> 十字键　<kbd>Q / E</kbd> 扳机</div>
+</section>
+<section class="monitor">
+<div><div class="row"><h2>摇杆轨迹</h2><small>最近 2 秒 · 原始轴值 −1 至 +1</small></div><div class="readings" id="vectors"></div></div>
+<div class="group"><div class="row"><h2>线性扳机</h2><small>压力 · 连发速度（级/秒）</small></div>
+<div id="triggers"></div>
+<svg class="plot" viewBox="0 0 400 60" preserveAspectRatio="none" aria-label="最近两秒扳机行程。上方 L2，下方 R2，最右侧为当前值">
+ <path d="M0 27H400M0 57H400" stroke="#344358"/>
+ <path id="line6" class="trace" stroke="#aec8ff"/><path id="line7" class="trace" stroke="#63dfc0"/>
+</svg>
+<div class="row"><small>−2 秒</small><small><span class="blue">上 L2</span>　<span class="cyan">下 R2</span></small><small>现在</small></div>
+<p class="help" id="lock">先缩放一级，按住 280 毫秒后连发。双扣时暂停。</p>
+</div>
+<div class="group">
+<div class="row"><h2>震动反馈</h2><button id="buzz" disabled>测试双脉冲</button></div>
+<p id="vibration" class="help" role="status">连接实体手柄后可测试。</p>
+<p id="report"></p>
+</div>
+</section>
+</div>
+<section class="touchbox">
+<div><div class="row"><h2>指尖轨迹</h2><span id="touchClick" class="help">触摸板按键 · 未检测</span></div>
+<p id="touchSource">等待触摸坐标</p>
+<p id="touchState" class="help">试着用一根或两根手指划过实体触摸板。</p>
+<div class="actions"><button id="connectTouch">连接触摸板</button><button id="closeTouch">断开 WebHID</button><small>可选 · 只读</small></div>
+<p class="help">按下是按键事件，滑动需要单独的指尖坐标。若未读到坐标，可在桌面 Chrome 中授权读取 DualSense 的 USB 或蓝牙输入。</p></div>
+<div><div id="surface" aria-label="两指触摸轨迹，左上角为原点，保留最近两秒">
+<svg viewBox="0 0 1000 500" preserveAspectRatio="none"><path id="finger0" stroke="#aec8ff" class="trace"/><path id="finger1" stroke="#63dfc0" class="trace"/></svg>
+<i hidden id="tip0" class="blue"></i><i hidden id="tip1" class="cyan"></i><span id="touchHint">最近 2 秒 · 最多两指</span>
+</div><div class="positions"><span class="blue" id="coords0"></span><span class="cyan" id="coords1"></span></div></div>
+</section>
+<section class="deck">
+<div class="row"><div class="actions"><h2>按键检查</h2><small id="progress">点按下方任一键试试</small></div>
+<div class="actions"><button id="layer" aria-pressed="false">看图层 · 切到复盘</button><button id="clear">清除痕迹</button></div></div>
+<div class="buttons" id="keys"></div>
+<p class="hint" id="info"></p>
+<p class="hint">绿色勾表示本次检测到按键，横线表示设备未提供该键位。Create、PS、触摸板按下及静音可能被系统占用。此处仅测试输入，切换图层只改变说明。</p>
+</section>
+<footer><span>ChartPad 2.1.1 · 本地运行 · 不发送交易指令，不操作图表</span><span id="meta"></span></footer>
+<dialog id="guide"><h2>连接 DualSense</h2><p>用支持数据传输的 USB-C 线连接 Mac。也可拔掉线并关闭手柄，同时按住 Create 和 PS 键，等灯条闪烁后在 Mac 的蓝牙设置里连接。</p><p>关闭此窗口，让测试台保持在前台。按一下手柄上的 × 键，松开后逐个测试按键。没有反应时，试用桌面 Chrome 打开，并断开其他手柄。</p><p>只想预览时，断开手柄即可用键盘或鼠标。拖动两条压力条可模拟扳机行程，点一下摇杆可模拟 L3 和 R3。</p><button id="done">返回测试台</button></dialog>
+</main>
+<script>
+/*__TOUCH__*/
+</script>
+<script>
+/*__HAPTICS__*/
+</script>
+<script>
+/*__DECODER__*/
+</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),set=(id,text)=>{const el=$(id);if(el.textContent!==text)el.textContent=text};
+const limit=(v,a=-1,b=1)=>Math.max(a,Math.min(Number(v)||0,b));
+const h=globalThis.ChartPadHaptics?.create(), names=['×','○','□','△','L1','R1','L2','R2','Create','Options','L3','R3','↑','↓','←','→','PS','触摸板','静音'];
+const common=['1 小时','周线','15 分钟','日线','上一自选','下一自选','缩小','放大','快速记录','回放选点','慢速精调','光标回中','较大周期','较小周期','左移一根','右移一根','停用','还原视图','开关震动'];
+const replay=['前进 / 按住连进','播放或暂停','记录观察','展开或收起记录','调慢连进','加快连进',...common.slice(6)];
+const order=[14,15,12,13,4,5,6,7,3,1,0,2,10,11,8,9,17,16,18];
+const add=(el,str)=>el.insertAdjacentHTML('beforeend',str);
+let layer=common;
+const txt=(x,y,t,c='#b8d2ff',s=13)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+const key=(i,x,y,w,b,fg,bg,r=6)=>'<g data-hit="'+i+'" transform="translate('+x+' '+y+')"><rect class="cap" x="'+(-w/2)+'" y="'+(-b/2)+'" width="'+w+'" height="'+b+'" rx="'+r+'" fill="'+bg+'" stroke="#73839e"/>'+txt(0,4,names[i],fg)+'</g>';
+for(let s=0;s<2;s++){
+ const x=s?349:111,y=s?304:156;
+ add($('shoulders'),key(6+s,x,-8,71,26,'#1a2a43','#b2ceff',9)+key(4+s,x,21,82,24,'#e4ebf7','#3a4559',8));
+ add($('face'),'<g class="axis" id="stick'+s+'" data-stick="'+s+'"><circle class="rim" cx="'+y+'" cy="154" r="33" stroke="#7e98c2" stroke-width="2" fill="#101722"/><g id="nub'+s+'"><use href="#cap" x="'+y+'" y="154"/>'+txt(y,158,s?'R3':'L3')+'</g></g>');
+ add($('vectors'),'<div class="vector"><svg viewBox="-31 -31 62 62" aria-hidden="true"><circle r="28" fill="#111620" stroke="#3b4f6a"/><path d="M-28 0h56M0 -28v56" stroke="#344259"/><path class="trace" id="stickLine'+s+'" stroke="'+(s?'#63dfc0':'#aec8ff')+'"/><circle id="p'+s+'" r="3.2" fill="'+(s?'#63dfc0':'#aec8ff')+'"/></svg><div>'+(s?'右杆 · 光标':'左杆 · 平移')+'<output id="xy'+s+'"></output></div></div>');
+ const i=6+s;
+ add($('triggers'),'<div class="meter"><b>'+names[i]+'</b><span>'+(s?'放大':'缩小')+'</span><button class="press" data-gas="'+i+'" aria-label="拖动模拟 '+names[i]+' 压力"><span class="track"><i id="bar'+i+'"></i></span></button><output id="v'+i+'"></output></div>');
+}
+[[12,87,70],[13,87,120],[14,62,95],[15,112,95],[0,374,122],[1,401,95],[2,347,95],[3,374,68]].forEach(([i,x,y])=>{
+ add($('face'),key(i,x,y,i>3?24:26,i>3?24:26,i>3?'#dce9fd':'#293850',i>3?'#364358':'#c0cede',i>3?5:13))
+});
+add($('face'),key(16,230,147,25,23,'#d8e4ff','#151c29',12)+'<g data-hit="18"><rect x="212" y="161" width="36" height="19" fill="transparent"/><rect class="cap" x="218" y="166" width="24" height="6" rx="3" fill="#98a8be"/></g>');
+for(let i=8;i<10;i++){
+ const x=i===8?124:336;
+ add($('face'),'<g data-hit="'+i+'" transform="translate('+x+' 57)"><rect x="-10" y="-11" width="20" height="24" fill="transparent"/><rect class="cap" x="-5" y="-9" width="10" height="19" rx="5" fill="#344359" stroke="#677995"/>'+txt(0,4,i===8?'⁝':'≡','#dbebff',11)+'</g>');
+}
+for(const i of order)add($('keys'),'<button data-hit="'+i+'" id="k'+i+'"><strong>'+names[i]+'</strong><span id="caption'+i+'"></span><i id="raw'+i+'"></i></button>');
+const links=[...document.querySelectorAll('[data-hit]')];
+function labels(){
+ set('info',layer===common?'十字键上下依次切换 15 分钟、1 小时、日线、周线。Options 打开回放后，用鼠标选择起点。':'按住 × 可连续前进。L1、R1 调节连进速度，每秒 1、2、4 或 8 根，独立于播放倍速。');
+ names.forEach((n,i)=>set('caption'+i,layer[i]));
+ for(const el of links){let i=+el.dataset.hit;el.setAttribute('aria-label',names[i]+' '+layer[i]);if(el.tagName==='BUTTON')el.title='B'+i+' · '+names[i]+' '+layer[i]}
+}
+labels();
+$('layer').onclick=()=>{layer=layer===common?replay:common;labels();$('layer').setAttribute('aria-pressed',layer===replay);set('layer',layer===common?'看图层 · 切到复盘':'复盘层 · 切到看图')};
+const keys=new Set(),pointers=new Map(),seen=new Set(),pulses=new Map();
+let pad=null,id='',paused=false,last='',testAt=-Infinity;
+const touch=globalThis.ChartPadTouch?.create(), surface=$('surface'), mock=new Map();
+const frames=[],fingers=[[],[]],slots=[null,null];
+let pending=false,touchError='',source='',lastSample=-Infinity,lastTouch=-Infinity,simulated=false;
+const path=(id,d)=>{const el=$(id);if(el.getAttribute('d')!==d)el.setAttribute('d',d)};
+function clearTouch(){
+ mock.clear();slots.fill(null);lastTouch=-Infinity;simulated=false;
+ for(let i=0;i<2;i++){
+  fingers[i].length=0;path('finger'+i,'');$('tip'+i).hidden=true;
+  set('coords'+i,'指尖 '+(i+1)+'　—');
+ }
+ set('touchHint','最近 2 秒 · 最多两指');
+}
+function clearTraces(){
+ frames.length=0;lastSample=-Infinity;
+ for(let i=0;i<2;i++){path('stickLine'+i,'');path('line'+(6+i),'')}
+ clearTouch();
+}
+function release(){keys.clear();pointers.clear();pulses.clear();h?.stop();clearTraces()}
+function drawTrace(now,axes,b){
+ if(now-lastSample<15)return;
+ lastSample=now;
+ frames.push({time:now,axes,gas:[b[6],b[7]]});
+ while(frames.length&&frames[0].time<now-2000)frames.shift();
+ for(let i=0;i<2;i++){
+  let stick='',line='',x0='',y0='';
+  for(const row of frames){
+   const x=(row.axes[i*2]*24).toFixed(2),y=(row.axes[i*2+1]*24).toFixed(2);
+   if(x!==x0||y!==y0){stick+=(stick?'L':'M')+x+' '+y;x0=x;y0=y}
+   line+=(line?'L':'M')+(400-(now-row.time)*.2).toFixed(1)+' '+(27+30*i-24*row.gas[i]).toFixed(2);
+  }
+  path('stickLine'+i,stick);path('line'+(6+i),line);
+ }
+}
+function fingerPos(e){
+ const r=surface.getBoundingClientRect();
+ mock.set(e.pointerId,{id:e.pointerId,x:limit((e.clientX-r.left)/r.width,0,1),y:limit((e.clientY-r.top)/r.height,0,1)});
+}
+surface.onpointerdown=e=>{
+ if(pad||pending||e.button!==0||mock.size>=2)return;
+ e.preventDefault();surface.setPointerCapture(e.pointerId);fingerPos(e);
+};
+surface.onpointermove=e=>{if(mock.has(e.pointerId))fingerPos(e)};
+surface.onlostpointercapture=surface.onpointerup=surface.onpointercancel=e=>mock.delete(e.pointerId);
+function drawFingers(now,buttons,idle){
+ const can=!!touch?.supported();
+ $('connectTouch').disabled=!can||pending||idle;
+ $('closeTouch').disabled=!can||pending;
+ set('connectTouch',pending?'授权中…':'连接触摸板');
+ let pts=[];
+ if(!idle&&touch)try{pts=(touch.read(pad)||[]).filter(p=>p&&p.id!=null&&Number.isFinite(p.x)&&Number.isFinite(p.y)).slice(0,2)}
+ catch{touchError='读取触摸坐标失败，可尝试重新连接。'}
+ const desc=touch?.status()||'当前浏览器没有触摸数据源';
+ if(source!==desc&&/断开|已关闭|设备移除/.test(desc))clearTouch();
+ source=desc;
+ if(pts.length&&simulated)clearTouch();
+ if(!idle&&!pts.length&&mock.size){
+  if(!simulated){slots.fill(null);fingers.forEach(f=>f.length=0)}
+  pts=[...mock.values()];simulated=true;
+ }
+ if(pts.length)lastTouch=now;
+ if(now-lastTouch>2000)simulated=false;
+ const click=buttons[17]>.5;
+ set('touchClick',(pad?'B17':'模拟按键')+' · '+(idle?'暂停':pad&&!pad.buttons[17]?'未提供':click?'已按下':'未按下'));
+ $('touchClick').className=click?'ok':'help';
+ set('touchSource',idle?'暂停采样':touchError||desc);
+ set('touchState',idle?'回到本页继续测试。':simulated?'鼠标或屏幕触控模拟，未使用实体手柄坐标。':
+   pts.length?'已读到 '+pts.length+' 个触点 · 坐标范围 0 至 1，原点在左上角。':
+   '当前未读到触摸坐标。'+(pad?'请在手柄上轻滑，无需按下。':'可在网格内拖动模拟。'));
+ for(let i=0;i<2;i++)if(!pts.some(p=>p.id===slots[i]))slots[i]=null;
+ const fresh=new Set();
+ for(const point of pts)if(!slots.includes(point.id)){
+  const idx=slots.indexOf(null);if(idx>=0){slots[idx]=point.id;fresh.add(idx)}
+ }
+ for(let i=0;i<2;i++){
+  const trail=fingers[i],tip=$('tip'+i),p=pts.find(pt=>pt.id===slots[i]);
+  while(trail.length&&trail[0].t<now-2000)trail.shift();
+  tip.hidden=!p;
+  if(p){
+   const x=limit(p.x,0,1),y=limit(p.y,0,1),end=trail.at(-1);
+   if(!end||fresh.has(i)||now-end.t>=12)trail.push({t:now,x,y,start:fresh.has(i)});
+   tip.style.left=(100*x)+'%';tip.style.top=(100*y)+'%';
+   set('coords'+i,'指尖 '+(i+1)+'　'+x.toFixed(3)+' / '+y.toFixed(3));
+  }else set('coords'+i,'指尖 '+(i+1)+'　—');
+  path('finger'+i,trail.map((q,j)=>(j&&!q.start?'L':'M')+Math.round(q.x*1000)+' '+Math.round(q.y*500)).join(''));
+ }
+ set('touchHint',fingers.some(f=>f.length)?'':idle?'已暂停':'最近 2 秒 · 最多两指');
+}
+$('connectTouch').onclick=async()=>{
+ if(!touch?.supported()||pending)return;
+ pending=true;touchError='';clearTouch();
+ try{await touch.request()}catch{touchError='未能连接触摸板。可检查授权或改用 USB 数据线。'}
+ finally{pending=false}
+};
+$('closeTouch').onclick=()=>{touch?.close();touchError='';clearTouch()};
+addEventListener('pagehide',()=>{release();touch?.close()});
+$('guide').onclose=()=>{paused=false};
+$('help').onclick=()=>{release();$('guide').showModal()};
+$('done').onclick=()=>$('guide').close();
+$('clear').onclick=()=>{seen.clear();last='';clearTraces()};
+$('buzz').onclick=()=>{
+ const now=performance.now();
+ if(!pad||!h||paused||document.hidden||now-testAt<1200||h.detail?.().cooldownMs>0)return;
+ testAt=now;$('buzz').disabled=true;h.pulse(pad,'test',1);
+};
+addEventListener('blur',()=>{paused=true;release()});
+addEventListener('focus',()=>{paused=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+const km={ArrowUp:12,ArrowDown:13,ArrowLeft:14,ArrowRight:15,KeyQ:6,KeyE:7};
+addEventListener('keydown',e=>{
+ if(pad||$('guide').open||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.code==='Escape')return release();
+ if(!(e.code in km)&&!/^Key[WASDIJKL]$/.test(e.code))return;
+ e.preventDefault();keys.add(e.code)
+});
+addEventListener('keyup',e=>keys.delete(e.code));
+function position(e){
+ const p=pointers.get(e.pointerId);if(!p)return;
+ if(p.gas){const r=p.el.getBoundingClientRect();p.value=limit((e.clientX-r.left)/r.width,0,1)}
+ if(p.axis!=null){
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('pad').getScreenCTM().inverse());
+  p.x=limit((pt.x-(p.axis?304:156))/31);p.y=limit((pt.y-154)/31);
+  if(Math.hypot(e.clientX-p.startX,e.clientY-p.startY)>4)p.drag=true
+ }
+}
+for(const el of [...links,...document.querySelectorAll('[data-stick],[data-gas]')]){
+ const {hit,stick,gas}=el.dataset,i=Number(hit??gas??(10+Number(stick)));
+ el.addEventListener('pointerdown',e=>{
+  if(pad||e.button!==0)return;
+  e.preventDefault();el.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{el,i,axis:stick==null?null:+stick,startX:e.clientX,startY:e.clientY,gas:!!gas,value:1});position(e)
+ });
+ el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))position(e)});
+ el.addEventListener('pointerup',e=>{
+  const p=pointers.get(e.pointerId);
+  if(p&&!p.drag&&!p.gas)pulses.set(i,performance.now()+110);
+  pointers.delete(e.pointerId)
+ });
+ el.addEventListener('lostpointercapture',e=>pointers.delete(e.pointerId));
+ el.addEventListener('click',e=>{if(!pad&&!e.detail)pulses.set(i,performance.now()+170)})
+}
+const vib={available:'可请求两次短震动，请握住手柄再测试。',working:'浏览器已回执，无法检测实际震感。若手上无震动，可换 USB 数据线重试。',unsupported:'当前连接未提供兼容的震动接口。可换 USB 数据线试试。',blocked:'浏览器未确认完成。回到前台后可重试。',unknown:'连接实体手柄后可测试。'};
+function feedback(now,idle){
+ const d=h?.detail?.()||{},state=d.status||h?.status()||'unknown';
+ const wait=Math.max(0,1200-(now-testAt),Number(d.cooldownMs)||0);
+ $('buzz').disabled=!pad||idle||!h||state==='unsupported'||wait>0;
+ set('buzz',wait>0?'请稍候 '+(Math.ceil(wait/100)/10).toFixed(1)+' s':'测试双脉冲');
+ const reply={pending:'双脉冲请求已发送，等待浏览器回执…',preempted:'本次震动被其他请求中断。',stopped:'本次测试已停止。',timeout:'未按时收到双脉冲回执。可换 USB 数据线再试。'};
+ set('vibration',reply[d.result]||vib[state]||vib.unknown);
+ const fx=d.effect||(Array.isArray(d.effects)?d.effects.join(' / '):d.effects);
+ const row=[fx,d.total?'回执 '+d.completed+'/'+d.total:null,d.result,d.error].filter(Boolean);
+ set('report',pad?row.join('  ·  '):'');
+}
+const rate=v=>globalThis.ChartPadInput?.zoomRate?.(v)??(v>.13?1+11*(v-.13)/.87:0);
+const coord=v=>(v<0?'−':'+')+Math.abs(v).toFixed(2);
+function tick(now){
+ requestAnimationFrame(tick);
+ if(document.hidden)return;
+ let list=[],fault='';
+ try{list=Array.from(navigator.getGamepads()).filter(p=>p&&p.connected!==false)}catch{fault='浏览器未开放手柄接口'}
+ const real=list.find(p=>p.mapping==='standard')||null;
+ const identity=real?[real.index,real.id,real.buttons.length].join('/'):null;
+ if(identity!==id){release();id=identity;seen.clear();last='';h?.probe(real);testAt=-Infinity}
+ pad=real;
+ const idle=paused||$('guide').open;
+ let axes=[0,0,0,0],b=names.map(()=>0);
+ if(pad&&!idle){
+  axes=axes.map((_,i)=>limit(pad.axes[i]));
+  b=b.map((_,i)=>limit(pad.buttons[i]?.value??Number(pad.buttons[i]?.pressed),0,1));
+ }else if(!idle){
+  axes=['DA','SW','LJ','KI'].map(([a,z])=>Number(keys.has('Key'+a))-Number(keys.has('Key'+z)));
+  for(const k of keys)if(k in km)b[km[k]]=1;
+  for(const p of pointers.values()){
+   if(p.axis==null)b[p.i]=p.value;
+   else if(p.drag){axes[p.axis*2]=p.x;axes[p.axis*2+1]=p.y}
+  }
+  for(const [i,t] of pulses){if(now<t)b[i]=1;else pulses.delete(i)}
+ }
+ if(!idle)drawTrace(now,axes,b);
+ drawFingers(now,b,idle);feedback(now,idle);
+ const token=[pad?.id||'',list.length,fault,idle,axes.map(x=>x.toFixed(3)),b.map(x=>x.toFixed(3)),layer===common].join('|');
+ if(last===token)return;last=token;
+ set('device',pad?pad.id:'DualSense 手柄测试台');
+ set('mode',pad?'STANDARD  #'+pad.index:'模拟输入');
+ set('meta',pad?pad.axes.length+' AXES  ·  '+pad.buttons.length+' BUTTONS':'CHARTPAD  /  OFFLINE');
+ const bad=fault||(!pad&&list.length?'非标准映射':'');
+ set('status',idle?'暂停检测':pad?(list.length>1?'读取首个标准手柄':'手柄已连接'):bad||'等待手柄');
+ $('status').className='status '+(idle?'':bad?'warn':pad?'ok':'');
+ $('simulation').hidden=!!pad;
+ const live=[],on=b.map((v,i)=>v>.04||!!(!idle&&pad?.buttons[i]?.pressed));
+ const locked=rate(b[6])>0&&rate(b[7])>0;
+ for(let s=0;s<2;s++){
+  const x=axes[2*s], y=axes[2*s+1], i=s+6;
+  const move=Math.hypot(x,y)>.16;
+  if(move)live.push(s?'右杆 · 光标':Math.abs(x)>.2?'左杆 · 平移':'左杆 · 纵轴');
+  $('stick'+s).classList.toggle('lit',on[10+s]||move);
+  $('nub'+s).setAttribute('transform','translate('+x*14+' '+y*14+')');
+  $('p'+s).setAttribute('cx',x*24);$('p'+s).setAttribute('cy',y*24);
+  set('xy'+s,'X '+coord(x)+'\nY '+coord(y));
+  $('bar'+i).style.transform='scaleX('+b[i]+')';
+  set('v'+i,Math.round(b[i]*100)+'%  '+(locked?0:rate(b[i])).toFixed(1)+'/s');
+ }
+ set('lock',locked?'双扳机互锁，暂停缩放。':'先缩放一级，按住 280 毫秒后连发。双扣时暂停。');
+ for(const el of links)el.classList.toggle('lit',on[el.dataset.hit]);
+ names.forEach((name,i)=>{
+  if(on[i]){seen.add(i);live.push(name+' '+layer[i])}
+  $('k'+i).classList.toggle('seen',seen.has(i));
+  set('raw'+i,pad&&!pad.buttons[i]?'—':on[i]?b[i].toFixed(2):seen.has(i)?'✓':'B'+i);
+ });
+ if(on[10]&&on[11])live.splice(0,live.length,'L3 + R3 · 停用');
+ set('progress',seen.size?(pad?'已检测 ':'已模拟 ')+seen.size+' 个按键':pad?'按下实体按键检查':'点按下方任一键试试');
+ set('cue',idle?'返回页面继续检测':live.length?live.join('　·　'):pad?'轻推摇杆，或慢慢扣动左右扳机':'按一下实体手柄上的 × 键，或拖动图中摇杆');
+}
+requestAnimationFrame(tick);
+})();
+</script></body></html>

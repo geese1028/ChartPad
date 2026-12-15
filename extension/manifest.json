@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "ChartPad · 图表手柄",
+  "description": "日常看图与回放。单图一键启用，触摸板轨迹可选连接，离开图表停止。",
+  "version": "2.1.1",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tradingview.com/chart/*"
+      ],
+      "js": [
+        "pad.js",
+        "haptics.js",
+        "replay.js",
+        "touch.js",
+        "interval.js",
+        "bridge.js"
+      ],
+      "all_frames": false,
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+  "background": {
+    "service_worker": "launch.js"
+  },
+  "action": {
+    "default_title": "ChartPad · 连接 DualSense 触摸板"
+  }
+}
